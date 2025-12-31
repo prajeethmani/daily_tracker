@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Dark mode (default) */
+  html.dark body,
+  body {
+    @apply bg-slate-900 text-white antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Light mode */
+  html.light body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+
+  /* Custom scrollbar - Dark */
+  html.dark ::-webkit-scrollbar,
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  html.dark ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-800/50;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb,
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-600 rounded-full;
+  }
+
+  html.dark ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+  }
+
+  /* Custom scrollbar - Light */
+  html.light ::-webkit-scrollbar-track {
+    @apply bg-slate-200;
+  }
+
+  html.light ::-webkit-scrollbar-thumb {
+    @apply bg-slate-400 rounded-full;
+  }
+
+  html.light ::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500;
+  }
+
+  /* Hide scrollbar for touch devices */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Thin scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* Safe area for mobile */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+@layer components {
+  /* Glass effect - Dark mode */
+  html.dark .glass,
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  /* Glass effect - Light mode */
+  html.light .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-slate-200 shadow-lg;
+  }
+  
+  html.dark .glass-card,
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-xl;
+  }
+
+  html.light .glass-card {
+    @apply bg-white/90 backdrop-blur-xl border border-slate-200 rounded-2xl p-4 shadow-lg;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-600 text-white font-medium py-2 px-4 rounded-xl
+           transition-all duration-200 active:scale-95 shadow-lg shadow-primary-500/25;
+  }
+
+  html.dark .btn-secondary,
+  .btn-secondary {
+    @apply bg-slate-700 hover:bg-slate-600 text-white font-medium py-2 px-4 rounded-xl
+           transition-all duration-200 active:scale-95;
+  }
+
+  html.light .btn-secondary {
+    @apply bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium py-2 px-4 rounded-xl
+           transition-all duration-200 active:scale-95;
+  }
+
+  html.dark .input-field,
+  .input-field {
+    @apply bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white
+           placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500
+           focus:border-transparent transition-all duration-200;
+  }
+
+  html.light .input-field {
+    @apply bg-white border border-slate-300 rounded-xl px-4 py-3 text-slate-900
+           placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500
+           focus:border-transparent transition-all duration-200;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button, a, input, select, textarea {
+    @apply transition-all duration-200;
+  }
+
+  /* Disable user select on buttons */
+  button {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Focus visible styles - Dark */
+html.dark :focus-visible,
+:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-slate-900;
+}
+
+/* Focus visible styles - Light */
+html.light :focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-white;
+}
+
