@@ -1,10 +1,10 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Bell, LogOut, Moon, Settings, Shield, Sparkles, Sun, User } from 'lucide-react';
+import { Bell, Edit3, LogOut, Moon, Settings, Shield, Sparkles, Sun, User } from 'lucide-react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
-const Header = memo(({ onOpenAdmin, onOpenProfile, onOpenSettings }) => {
+const Header = memo(({ onOpenAdmin, onOpenProfile, onOpenSettings, onEditHabits }) => {
   const { user, logout, isAdmin } = useAuth();
   const { isDarkMode, toggleTheme } = useTheme();
   const [showLogoMenu, setShowLogoMenu] = useState(false);
@@ -161,6 +161,16 @@ const Header = memo(({ onOpenAdmin, onOpenProfile, onOpenSettings }) => {
 
           {/* Right - User Menu */}
           <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Edit Habits Button */}
+            <motion.button
+              onClick={onEditHabits}
+              className="p-2 sm:p-2.5 rounded-xl bg-slate-800/50 hover:bg-slate-700 active:bg-slate-600 transition-colors text-slate-300 hover:text-white"
+              whileTap={{ scale: 0.9 }}
+              title="Edit Habits"
+            >
+              <Edit3 size={18} />
+            </motion.button>
+
             {/* Dark/Light Mode Toggle */}
             <motion.button
               onClick={toggleTheme}

@@ -4,6 +4,7 @@ import AddHabitModal from './components/AddHabitModal';
 import AdminPanel from './components/AdminPanel';
 import BottomNav from './components/BottomNavNew';
 import CalendarView from './components/CalendarView';
+import EditHabitsPanel from './components/EditHabitsPanel';
 import Header from './components/Header';
 import LoginPage from './components/LoginPage';
 import ProfileSettings from './components/ProfileSettings';
@@ -32,6 +33,8 @@ const Dashboard = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
   const [showProfileSettings, setShowProfileSettings] = useState(false);
+  const [showEditHabits, setShowEditHabits] = useState(false);
+  const [editingHabit, setEditingHabit] = useState(null);
   const [viewMode, setViewMode] = useState('week');
   
   const {
@@ -75,6 +78,7 @@ const Dashboard = () => {
         onOpenAdmin={() => setShowAdminPanel(true)} 
         onOpenProfile={() => setShowProfileSettings(true)}
         onOpenSettings={() => setShowProfileSettings(true)}
+        onEditHabits={() => setShowEditHabits(true)}
       />
       
       <main className="relative z-10 max-w-7xl mx-auto px-4 py-4 pb-28">
@@ -187,6 +191,14 @@ const Dashboard = () => {
         onClose={() => setShowProfileSettings(false)}
         onExportData={handleExportPDF}
         onClearAllData={clearAllData}
+      />
+
+      <EditHabitsPanel
+        isOpen={showEditHabits}
+        onClose={() => setShowEditHabits(false)}
+        habits={habits}
+        onUpdate={updateHabit}
+        onDelete={removeHabit}
       />
     </div>
   );
