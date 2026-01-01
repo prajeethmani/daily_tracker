@@ -6,6 +6,7 @@ import BottomNav from './components/BottomNavNew';
 import CalendarView from './components/CalendarView';
 import Header from './components/Header';
 import LoginPage from './components/LoginPage';
+import ProfileSettings from './components/ProfileSettings';
 import ProgressDashboard from './components/ProgressDashboard';
 import SpreadsheetGrid from './components/SpreadsheetGrid';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -30,6 +31,7 @@ const Dashboard = () => {
   const [activeTab, setActiveTab] = useState('habits');
   const [showAddModal, setShowAddModal] = useState(false);
   const [showAdminPanel, setShowAdminPanel] = useState(false);
+  const [showProfileSettings, setShowProfileSettings] = useState(false);
   const [viewMode, setViewMode] = useState('week');
   
   const {
@@ -43,7 +45,8 @@ const Dashboard = () => {
     updateHabit,
     getCompletionsForDate,
     getWeeklyStats,
-    getMonthlyProgress
+    getMonthlyProgress,
+    clearAllData
   } = useHabits(user?.id);
 
   const handleExportPDF = useCallback(() => {
@@ -68,7 +71,11 @@ const Dashboard = () => {
         <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
       </div>
 
-      <Header onOpenAdmin={() => setShowAdminPanel(true)} />
+      <Header 
+        onOpenAdmin={() => setShowAdminPanel(true)} 
+        onOpenProfile={() => setShowProfileSettings(true)}
+        onOpenSettings={() => setShowProfileSettings(true)}
+      />
       
       <main className="relative z-10 max-w-7xl mx-auto px-4 py-4 pb-28">
         {/* View Mode Toggle (for habits tab) */}
@@ -108,6 +115,8 @@ const Dashboard = () => {
                 isCompleted={isCompleted}
                 onToggle={toggleCompletion}
                 onExportPDF={handleExportPDF}
+                onDelete={removeHabit}
+                onUpdate={updateHabit}
                 viewMode={viewMode}
               />
             </motion.div>
@@ -171,6 +180,13 @@ const Dashboard = () => {
         getWeeklyStats={getWeeklyStats}
         getMonthlyProgress={getMonthlyProgress}
         onExportPDF={handleExportPDF}
+      />
+
+      <ProfileSettings
+        isOpen={showProfileSettings}
+        onClose={() => setShowProfileSettings(false)}
+        onExportData={handleExportPDF}
+        onClearAllData={clearAllData}
       />
     </div>
   );

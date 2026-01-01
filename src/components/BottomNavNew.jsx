@@ -11,56 +11,45 @@ const BottomNav = memo(({ activeTab, onTabChange, onAddClick }) => {
 
   return (
     <motion.nav 
-      className="fixed bottom-0 left-0 right-0 glass border-t border-white/10 px-4 py-2 z-40 safe-area-bottom"
+      className="fixed bottom-0 left-0 right-0 z-40"
       initial={{ y: 100 }}
       animate={{ y: 0 }}
       transition={{ type: 'spring', stiffness: 100 }}
     >
-      <div className="max-w-lg mx-auto flex items-center justify-around">
-        {tabs.slice(0, 1).map((tab) => (
-          <motion.button
-            key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all ${
-              activeTab === tab.id 
-                ? 'text-primary-400 bg-primary-500/10' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <tab.icon size={22} />
-            <span className="text-xs font-medium">{tab.label}</span>
-          </motion.button>
-        ))}
-
-        {/* Center Add Button */}
+      {/* Floating Add Button - Responsive positioning */}
+      <div className="absolute right-4 sm:right-6 md:right-8 lg:right-12 -top-16 sm:-top-18 md:-top-20 z-50">
         <motion.button
           onClick={onAddClick}
-          className="relative -top-5 w-14 h-14 rounded-full bg-gradient-to-r from-primary-500 to-purple-500 
-                     flex items-center justify-center shadow-xl shadow-primary-500/40"
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-primary-500 to-purple-500 
+                     flex items-center justify-center shadow-xl shadow-primary-500/40 
+                     border-3 sm:border-4 border-slate-900"
           whileHover={{ scale: 1.1, rotate: 90 }}
           whileTap={{ scale: 0.9 }}
         >
-          <Plus size={28} className="text-white" />
+          <Plus className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
         </motion.button>
+      </div>
 
-        {tabs.slice(1).map((tab) => (
-          <motion.button
-            key={tab.id}
-            onClick={() => onTabChange(tab.id)}
-            className={`flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all ${
-              activeTab === tab.id 
-                ? 'text-primary-400 bg-primary-500/10' 
-                : 'text-slate-400 hover:text-white'
-            }`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <tab.icon size={22} />
-            <span className="text-xs font-medium">{tab.label}</span>
-          </motion.button>
-        ))}
+      {/* Bottom Navigation Bar */}
+      <div className="glass border-t border-white/10 px-2 sm:px-4 py-2 safe-area-bottom">
+        <div className="max-w-lg mx-auto flex items-center justify-around">
+          {tabs.map((tab) => (
+            <motion.button
+              key={tab.id}
+              onClick={() => onTabChange(tab.id)}
+              className={`flex flex-col items-center gap-0.5 sm:gap-1 px-3 sm:px-4 py-2 rounded-xl transition-all ${
+                activeTab === tab.id 
+                  ? 'text-primary-400 bg-primary-500/10' 
+                  : 'text-slate-400 hover:text-white'
+              }`}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <tab.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+              <span className="text-[10px] sm:text-xs font-medium">{tab.label}</span>
+            </motion.button>
+          ))}
+        </div>
       </div>
     </motion.nav>
   );

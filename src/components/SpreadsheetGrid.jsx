@@ -1,7 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Download, Timer } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Pencil, Timer, Trash2 } from 'lucide-react';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { formatDate } from '../utils/dateUtils';
+import EditHabitModal from './EditHabitModal';
 import GridCheckbox from './GridCheckbox';
 import HabitTimer from './HabitTimer';
 
@@ -10,11 +11,15 @@ const SpreadsheetGrid = memo(({
   isCompleted, 
   onToggle, 
   onExportPDF,
+  onDelete,
+  onUpdate,
   viewMode = 'week' // 'week', 'month'
 }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [weekOffset, setWeekOffset] = useState(0);
   const [timerHabit, setTimerHabit] = useState(null);
+  const [editingHabit, setEditingHabit] = useState(null);
+  const [showActions, setShowActions] = useState(false);
 
   const getDates = useMemo(() => {
     const dates = [];
@@ -119,6 +124,13 @@ const SpreadsheetGrid = memo(({
             Today
           </button>
           <button
+            onClick={() => setShowActions(!showActions)}
+            className={`p-2 rounded-lg transition-colors ${showActions ? 'bg-primary-500 text-white' : 'bg-slate-700/50 hover:bg-slate-700'}`}
+            title={showActions ? 'Exit edit mode' : 'Manage habits'}
+          >
+            <Pencil size={18} />
+          </button>
+          <button
             onClick={onExportPDF}
             className="p-2 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition-colors"
             title="Export PDF"
@@ -189,15 +201,39 @@ const SpreadsheetGrid = memo(({
                           <p className="font-medium text-sm text-white truncate">{habit.name}</p>
                           <p className="text-xs text-slate-500">{habit.goal} days/month</p>
                         </div>
-                        <motion.button
-                          whileHover={{ scale: 1.1 }}
-                          whileTap={{ scale: 0.95 }}
-                          onClick={() => setTimerHabit(habit)}
-                          className="p-1.5 rounded-lg bg-primary-500/20 text-primary-400 hover:bg-primary-500/30 transition-colors"
-                          title="Start Timer"
-                        >
-                          <Timer size={14} />
-                        </motion.button>
+                        <div className="flex items-center gap-1">
+                          {showActions && (
+                            <>
+                              <motion.button
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => setEditingHabit(habit)}
+                                className="p-1.5 rounded-lg bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 transition-colors"
+                                title="Edit Habit"
+                              >
+                                <Pencil size={14} />
+                              </motion.button>
+                              <motion.button
+                                whileHover={{ scale: 1.1 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => onDelete && onDelete(habit.id)}
+                                className="p-1.5 rounded-lg bg-red-500/20 text-red-400 hover:bg-red-500/30 transition-colors"
+                                title="Delete Habit"
+                              >
+                                <Trash2 size={14} />
+                              </motion.button>
+                            </>
+                          )}
+                          <motion.button
+                            whileHover={{ scale: 1.1 }}
+                            whileTap={{ scale: 0.95 }}
+                            onClick={() => setTimerHabit(habit)}
+                            className="p-1.5 rounded-lg bg-primary-500/20 text-primary-400 hover:bg-primary-500/30 transition-colors"
+                            title="Start Timer"
+                          >
+                            <Timer size={14} />
+                          </motion.button>
+                        </div>
                       </div>
                     </td>
 
@@ -271,6 +307,14 @@ const SpreadsheetGrid = memo(({
           />
         )}
       </AnimatePresence>
+
+      {/* Edit Habit Modal */}
+      <EditHabitModal
+        isOpen={!!editingHabit}
+        onClose={() => setEditingHabit(null)}
+        onUpdate={onUpdate}
+        habit={editingHabit}
+      />
     </motion.div>
   );
 });

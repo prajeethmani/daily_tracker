@@ -1,7 +1,7 @@
-import { Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import HabitCheckbox from './HabitCheckbox';
 
-const HabitRow = ({ habit, dates, isCompleted, onToggle, onDelete, showDelete }) => {
+const HabitRow = ({ habit, dates, isCompleted, onToggle, onDelete, onEdit, showActions }) => {
   const completedCount = dates.filter(d => isCompleted(habit.id, d.date)).length;
   const progress = (completedCount / habit.goal) * 100;
 
@@ -26,13 +26,23 @@ const HabitRow = ({ habit, dates, isCompleted, onToggle, onDelete, showDelete })
             </span>
           </div>
         </div>
-        {showDelete && (
-          <button
-            onClick={() => onDelete(habit.id)}
-            className="p-2 text-slate-400 hover:text-red-400 transition-colors"
-          >
-            <Trash2 size={18} />
-          </button>
+        {showActions && (
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => onEdit(habit)}
+              className="p-2 text-slate-400 hover:text-primary-400 transition-colors"
+              title="Edit habit"
+            >
+              <Pencil size={18} />
+            </button>
+            <button
+              onClick={() => onDelete(habit.id)}
+              className="p-2 text-slate-400 hover:text-red-400 transition-colors"
+              title="Delete habit"
+            >
+              <Trash2 size={18} />
+            </button>
+          </div>
         )}
       </div>
       

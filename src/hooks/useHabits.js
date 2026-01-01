@@ -24,6 +24,7 @@ export const useHabits = (userId) => {
   const [habits, setHabits] = useState([]);
   const [completions, setCompletions] = useState({});
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
 
   // Load data from localStorage
   useEffect(() => {
@@ -45,10 +46,13 @@ export const useHabits = (userId) => {
 
   // Save data to localStorage
   useEffect(() => {
-    if (isLoaded) {
+    if (isLoaded && !isClearing) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ habits, completions }));
     }
-  }, [habits, completions, isLoaded]);
+    if (isClearing) {
+      setIsClearing(false);
+    }
+  }, [habits, completions, isLoaded, isClearing, STORAGE_KEY]);
 
   const toggleCompletion = useCallback((habitId, date) => {
     setCompletions(prev => {
@@ -147,6 +151,13 @@ export const useHabits = (userId) => {
     return weeks;
   }, [getWeeklyStats]);
 
+  const clearAllData = useCallback(() => {
+    setIsClearing(true);
+    setHabits([]);
+    setCompletions({});
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ habits: [], completions: {} }));
+  }, [STORAGE_KEY]);
+
   return {
     habits,
     completions,
@@ -159,6 +170,7 @@ export const useHabits = (userId) => {
     getCompletionsForDate,
     getCompletionsForHabit,
     getWeeklyStats,
-    getMonthlyProgress
+    getMonthlyProgress,
+    clearAllData
   };
 };

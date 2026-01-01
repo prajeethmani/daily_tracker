@@ -1,11 +1,13 @@
 import { ChevronLeft, ChevronRight, Edit2 } from 'lucide-react';
 import { useState } from 'react';
 import { getWeekDates } from '../utils/dateUtils';
+import EditHabitModal from './EditHabitModal';
 import HabitRow from './HabitRow';
 
-const HabitList = ({ habits, isCompleted, onToggle, onDelete }) => {
+const HabitList = ({ habits, isCompleted, onToggle, onDelete, onUpdate }) => {
   const [weekOffset, setWeekOffset] = useState(0);
   const [editMode, setEditMode] = useState(false);
+  const [editingHabit, setEditingHabit] = useState(null);
   
   const dates = getWeekDates(weekOffset);
   const weekStart = new Date(dates[0].date);
@@ -14,6 +16,14 @@ const HabitList = ({ habits, isCompleted, onToggle, onDelete }) => {
   const formatWeekRange = () => {
     const options = { month: 'short', day: 'numeric' };
     return `${weekStart.toLocaleDateString('en-US', options)} - ${weekEnd.toLocaleDateString('en-US', options)}`;
+  };
+
+  const handleEditClick = (habit) => {
+    setEditingHabit(habit);
+  };
+
+  const handleEditClose = () => {
+    setEditingHabit(null);
   };
 
   return (
@@ -40,6 +50,7 @@ const HabitList = ({ habits, isCompleted, onToggle, onDelete }) => {
         <button
           onClick={() => setEditMode(!editMode)}
           className={`p-2 rounded-lg transition-colors ${editMode ? 'bg-primary-500 text-white' : 'bg-slate-800 hover:bg-slate-700'}`}
+          title={editMode ? 'Exit edit mode' : 'Edit habits'}
         >
           <Edit2 size={18} />
         </button>
@@ -54,7 +65,8 @@ const HabitList = ({ habits, isCompleted, onToggle, onDelete }) => {
             isCompleted={isCompleted}
             onToggle={onToggle}
             onDelete={onDelete}
-            showDelete={editMode}
+            onEdit={handleEditClick}
+            showActions={editMode}
           />
         ))}
       </div>
@@ -65,6 +77,13 @@ const HabitList = ({ habits, isCompleted, onToggle, onDelete }) => {
           <p className="text-sm">Add your first habit to get started!</p>
         </div>
       )}
+
+      <EditHabitModal
+        isOpen={!!editingHabit}
+        onClose={handleEditClose}
+        onUpdate={onUpdate}
+        habit={editingHabit}
+      />
     </div>
   );
 };
